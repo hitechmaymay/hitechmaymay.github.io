@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biểu đồ thống kê</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    canvas {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .labels {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      max-width: 700px;
+      margin-top: 10px;
+    }
+    .label-box {
+      width: 50px;
+      height: 30px;
+      border: 3px solid green;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Biểu đồ thống kê</h2>
+  <canvas id="chart" width="700" height="400"></canvas>
+  <div class="labels">
+    <div class="label-box"></div>
+    <div class="label-box"></div>
+    <div class="label-box"></div>
+    <div class="label-box"></div>
+    <div class="label-box"></div>
+    <div class="label-box"></div>
+    <div class="label-box"></div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('chart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['1', '2', '3', '4', '5', '6', '7'],
+        datasets: [
+          {
+            label: 'Phần đỏ tươi',
+            data: [3000, 4800, 6100, 4200, 5900, 7700, 8300],
+            backgroundColor: 'red',
+            stack: 'stack1'
+          },
+          {
+            label: 'Phần xanh lá cây',
+            data: [8200, 7200, 9800, 8500, 7500, 9200, 9800],
+            backgroundColor: 'green',
+            stack: 'stack1'
+          }
+        ]
+      },
+      options: {
+        responsive: false,
+        scales: {
+          x: {
+            stacked: true,
+            title: {
+              display: false
+            }
+          },
+          y: {
+            stacked: true,
+            max: 23500,
+            ticks: {
+              stepSize: 5875
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            display: true,
+            labels: {
+              boxWidth: 20
+            }
+          },
+          title: {
+            display: true,
+            text: 'Biểu đồ thống kê',
+            font: {
+              size: 18
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
